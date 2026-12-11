@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#F3F5F8</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="primary">#1E3A5F</color>
+    <color name="primary_tint">#DDE6F0</color>
+    <color name="text">#1B2430</color>
+    <color name="text_muted">#667385</color>
+    <color name="stroke">#E1E6EC</color>
+    <color name="ok">#2F7D5B</color>
+    <color name="idle">#A3ADB9</color>
+    <color name="warn">#B4552D</color>
+</resources>

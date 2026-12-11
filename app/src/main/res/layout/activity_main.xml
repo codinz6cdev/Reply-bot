@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bg" android:fillViewport="true">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:padding="20dp">
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="AwayBot" android:textSize="26sp" android:textStyle="bold" android:textColor="@color/primary"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="WhatsApp auto-reply while you're away" android:textSize="14sp"
+        android:textColor="@color/text_muted" android:layout_marginTop="2dp"/>
+
+    <!-- Status -->
+    <com.google.android.material.card.MaterialCardView style="@style/Card"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <View android:id="@+id/dot" android:layout_width="10dp" android:layout_height="10dp"
+                    android:background="@drawable/dot" android:layout_marginEnd="10dp"/>
+                <TextView android:id="@+id/statusTitle" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:textSize="17sp" android:textStyle="bold"/>
+            </LinearLayout>
+            <TextView android:id="@+id/statusDetail" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                android:textSize="14sp" android:lineSpacingExtra="3dp" android:textColor="@color/text_muted"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Mode -->
+    <TextView style="@style/SectionLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MODE"/>
+    <com.google.android.material.button.MaterialButtonToggleGroup android:id="@+id/modes"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        app:singleSelection="true" app:selectionRequired="true">
+        <com.google.android.material.button.MaterialButton android:id="@+id/modeOff"
+            style="?attr/materialButtonOutlinedStyle" android:layout_width="0dp" android:layout_height="52dp"
+            android:layout_weight="1" android:text="Off"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/modeOn"
+            style="?attr/materialButtonOutlinedStyle" android:layout_width="0dp" android:layout_height="52dp"
+            android:layout_weight="1" android:text="On"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/modeAuto"
+            style="?attr/materialButtonOutlinedStyle" android:layout_width="0dp" android:layout_height="52dp"
+            android:layout_weight="1" android:text="Auto"/>
+    </com.google.android.material.button.MaterialButtonToggleGroup>
+    <TextView android:id="@+id/modeHint" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:layout_marginStart="4dp" android:textSize="13sp" android:textColor="@color/text_muted"/>
+
+    <!-- Setup -->
+    <TextView style="@style/SectionLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SETUP"/>
+    <com.google.android.material.card.MaterialCardView style="@style/Card"
+        android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="12dp">
+            <com.google.android.material.button.MaterialButton android:id="@+id/access"
+                style="@style/Widget.Material3.Button.TextButton" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="Grant notification access"
+                android:gravity="start|center_vertical"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/sethome"
+                style="@style/Widget.Material3.Button.TextButton" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="Set current location as home"
+                android:gravity="start|center_vertical"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/battery"
+                style="@style/Widget.Material3.Button.TextButton" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="Battery optimization settings"
+                android:gravity="start|center_vertical"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Messages -->
+    <TextView style="@style/SectionLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="REPLY"/>
+    <com.google.android.material.card.MaterialCardView style="@style/Card"
+        android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="Message" app:helperText="Variables: {name}, {time}">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/msg"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="textMultiLine|textCapSentences" android:minLines="3" android:gravity="top|start"/>
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="14dp" android:hint="Keyword replies"
+                app:helperText="One per line: keyword=reply">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/kw"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="textMultiLine" android:minLines="3" android:gravity="top|start"/>
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Options -->
+    <TextView style="@style/SectionLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="OPTIONS"/>
+    <com.google.android.material.card.MaterialCardView style="@style/Card"
+        android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginEnd="8dp" android:hint="Cooldown (hours)">
+                    <com.google.android.material.textfield.TextInputEditText android:id="@+id/cd"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:inputType="numberDecimal"/>
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginStart="8dp" android:hint="Home radius (m)">
+                    <com.google.android.material.textfield.TextInputEditText android:id="@+id/rad"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:inputType="number"/>
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+            <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/ig"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:text="Ignore group chats"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.button.MaterialButton android:id="@+id/save"
+        android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="20dp"
+        android:text="Save settings" android:textSize="15sp" app:cornerRadius="12dp"/>
+
+    <!-- Activity -->
+    <TextView style="@style/SectionLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="RECENT AUTO-REPLIES"/>
+    <com.google.android.material.card.MaterialCardView style="@style/Card"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="24dp">
+        <TextView android:id="@+id/log" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:padding="16dp" android:textSize="14sp" android:lineSpacingExtra="4dp" android:textColor="@color/text"/>
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>
+</ScrollView>
